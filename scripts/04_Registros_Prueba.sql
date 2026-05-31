@@ -1,8 +1,8 @@
 -- =============================================================================
--- 2. LOTE DE REGISTROS DE PRUEBA (ORDEN DE INTEGRIDAD REFERENCIAL)
+-- 2. REGISTROS DE PRUEBA (POR ORDEN DE INTEGRIDAD REFERENCIAL)
 -- =============================================================================
 
-USE ACTIVILOG_QA
+USE ACTIVILOG_FV
 GO
 
 /********************************** 1. INSTRUCTORES **********************************/
@@ -57,7 +57,6 @@ INSERT INTO DesempeñoAlumno VALUES ('EA21011199',  4, Null, Null, '21011199',  '
 
 
 /********************************** 6. CRITERIOS DE EVALUACIÓN **********************************/
--- Los 5 criterios consolidados para la evaluación de desempeño
 INSERT INTO CriteriosEvaluacion VALUES ('CE001', 'Cumple en tiempo y forma con las actividades encomendadas.');
 INSERT INTO CriteriosEvaluacion VALUES ('CE002', 'Trabaja en equipo y se adapta a las nuevas situaciones.');
 INSERT INTO CriteriosEvaluacion VALUES ('CE003', 'Muestra liderazgo en las actividades encomendadas.');
@@ -66,8 +65,6 @@ INSERT INTO CriteriosEvaluacion VALUES ('CE005', 'Interpreta la realidad y aport
 
 
 /********************************** 7. EVALUACIÓN DESEMPEÑO **********************************/
--- Calificaciones detalladas por criterio (Del CE001 al CE005)
-
 -- Elvis Jesus Martinez Lugo (EA210111010)
 INSERT INTO EvaluacionDesempeño VALUES ('EA210111010', 'CE001', 4.0);
 INSERT INTO EvaluacionDesempeño VALUES ('EA210111010', 'CE002', 2.0);

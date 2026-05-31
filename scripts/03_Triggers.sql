@@ -1,7 +1,7 @@
 /*******************************************************************************
-   BLOQUE 4: DISPARADORES AUTOMATIZADOS (TRIGGERS DE CALIDAD)
+   BLOQUE 4: DISPARADORES 
 *******************************************************************************/
-USE ACTIVILOG_QA
+USE ACTIVILOG_FV
 GO
 
 CREATE TRIGGER Tgr_EvaluacionAlumno
@@ -9,11 +9,10 @@ ON EvaluacionDesempeño
 FOR INSERT, UPDATE
 AS
 BEGIN
-    -- Evitamos interferencias con los conteos de filas de SQL Server
+    -- Para evitar interferencias con los conteos de filas
     SET NOCOUNT ON;
 
-    -- Actualizamos DesempeñoAlumno directamente usando una subconsulta agrupada
-    -- Esto procesa cada ID de forma independiente al mismo tiempo, sin importar el volumen
+    -- Actualiza el DesempeñoAlumno directamente mediante una subconsulta agrupada procesando cada ID de forma independiente sin importar el volumen
     UPDATE DA
     SET 
         DA.ValorNumericoF = T.Promedio,
@@ -26,7 +25,7 @@ BEGIN
         END
     FROM DesempeñoAlumno DA
     INNER JOIN (
-        -- Esta subconsulta calcula el promedio para cada IdNivelDesempeño que fue afectado
+        -- Calcula el promedio para cada IdNivelDesempeño afectado
         SELECT IdNivelDesempeño, AVG(ValorNumerico) AS Promedio
         FROM EvaluacionDesempeño
         WHERE IdNivelDesempeño IN (SELECT IdNivelDesempeño FROM inserted)
@@ -36,7 +35,7 @@ END
 GO
 
 
--- Esto actualiza el valor numérico a sí mismo, obligando al trigger a detonarse para todos los alumnos
+-- Actualiza de desempeño (ValorNumerico) para todos los alumnos
 UPDATE EvaluacionDesempeño
 SET ValorNumerico = ValorNumerico;
 GO

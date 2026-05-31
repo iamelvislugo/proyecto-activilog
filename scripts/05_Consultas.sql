@@ -1,13 +1,13 @@
 /*******************************************************************************
-   BLOQUE 2: CONSULTAS RELACIONALES (QUERIES DE REPOSTERÍA Y QA)
+   BLOQUE 2: CONSULTAS RELACIONALES
 *******************************************************************************/
-USE ACTIVILOG_QA
+USE ACTIVILOG_FV
 GO
 
 --------------------------------------------------------------------------------
 -- 1. Lista de todas las actividades complementarias con sus respectivos instructores
 --------------------------------------------------------------------------------
--- Explicación: Conectamos la actividad con su instructor usando la ClaveInstructor.
+-- Conecta la actividad con su instructor usando la ClaveInstructor.
 SELECT 
     AC.NombreActividad, 
     I.Nombres + ' ' + I.ApellidoPaterno + ' ' + I.ApellidoMaterno AS Instructor
@@ -18,7 +18,7 @@ INNER JOIN Instructores I ON AC.ClaveInstructor = I.ClaveInstructor;
 --------------------------------------------------------------------------------
 -- 2. Número total de grupos por cada actividad complementaria
 --------------------------------------------------------------------------------
--- Explicación: Agrupamos por actividad y contamos cuántos registros de horarios (Grupos) tiene asociados.
+-- Agrupa por actividad y contamos cuántos grupos tiene asociados.
 SELECT 
     AC.NombreActividad, 
     COUNT(G.IdGrupo) AS TotalGrupos
@@ -30,8 +30,7 @@ GROUP BY AC.NombreActividad;
 --------------------------------------------------------------------------------
 -- 3. Nombre del instructor y la cantidad de alumnos que tiene a cargo en cada grupo
 --------------------------------------------------------------------------------
--- Explicación: Aquí hacemos el "caminito" completo de uniones: 
--- Instructores -> Actividades -> Grupos -> Inscripciones (DesempeñoAlumno).
+-- Selección de campos especificos para determinar el numero de alumnos que el instructor tiene a cargo.
 SELECT 
     I.Nombres + ' ' + I.ApellidoPaterno + ' ' + I.ApellidoMaterno AS Instructor, 
     G.IdGrupo, 
@@ -46,7 +45,7 @@ GROUP BY I.Nombres, I.ApellidoPaterno, I.ApellidoMaterno, G.IdGrupo;
 --------------------------------------------------------------------------------
 -- 4. Obtener la actividad complementaria con la mayor cantidad de estudiantes inscritos
 --------------------------------------------------------------------------------
--- Explicación: TOP 1 junto con ORDER BY DESC nos devuelve únicamente la fila con el conteo más alto.
+-- Uso de TOP 1 y ORDER BY DESC para obtener únicamente la fila con el conteo más alto.
 SELECT TOP 1 
     AC.NombreActividad, 
     COUNT(DA.Matricula) AS TotalEstudiantes
@@ -58,10 +57,9 @@ ORDER BY TotalEstudiantes DESC;
 
 
 --------------------------------------------------------------------------------
--- 5. Consulta Avanzada para el archivo de acreditación (CASEI)
+-- 5. Consulta para el archivo de acreditación (CASEI)
 --------------------------------------------------------------------------------
--- Explicación: Cruzamos Actividades, Grupos, Inscripciones y Alumnos. 
--- Usamos la condicional CASE para contar dinámicamente hombres y mujeres en una sola fila por carrera.
+-- Selección de campos especificos y usando la condicional CASE para contar dinámicamente hombres y mujeres en una sola fila por carrera.
 SELECT 
     AC.TipoTaller, 
     I.Nombres + ' ' + I.ApellidoPaterno + ' ' + I.ApellidoMaterno AS Instructor, 
@@ -81,7 +79,7 @@ GROUP BY AC.TipoTaller, I.Nombres, I.ApellidoPaterno, I.ApellidoMaterno, AC.Nomb
 --------------------------------------------------------------------------------
 -- 6. CONSULTA PARA LA CONSTANCIA DE LIBERACIÓN (Reporte Final)
 --------------------------------------------------------------------------------
--- Explicación: Extrae toda la información necesaria que irá impresa en el documento de liberación del alumno.
+-- Extrae la información necesaria del alumnon para el documento de liberación.
 SELECT 
     A.Nombres, 
     A.ApellidoPaterno, 

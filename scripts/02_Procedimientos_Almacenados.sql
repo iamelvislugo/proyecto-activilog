@@ -1,12 +1,11 @@
 /*******************************************************************************
-   BLOQUE 3: PROCEDIMIENTOS ALMACENADOS (STORED PROCEDURES)
+   BLOQUE 3: PROCEDIMIENTOS ALMACENADOS
 *******************************************************************************/
-USE ACTIVILOG_QA
+USE ACTIVILOG_FV
 GO
 
 /*==============================================================================
   1. PROCEDIMIENTO PARA LA TABLA: INSTRUCTORES
-  Operaciones: 1 = Insertar (Con auto-generación de Clave), 2 = Modificar, 3 = Borrar
 ==============================================================================*/
 CREATE PROC sp_I_U_D_Instructores
 	@ClaveInstructor Nvarchar(10),
@@ -20,7 +19,7 @@ CREATE PROC sp_I_U_D_Instructores
 	@accion VARCHAR(50) OUTPUT 
 AS
 BEGIN
-    -- ACCIÓN 1: INSERTAR REGISTRO
+    -- ACCIÓN 1: INSERTAR REGISTRO (Con auto-generación de Clave)
     IF (@accion = '1') 
     BEGIN
 		DECLARE @GenerarClave NVARCHAR(10), @codmax NVARCHAR(10) 
@@ -57,7 +56,6 @@ GO
 
 /*==============================================================================
   2. PROCEDIMIENTO PARA LA TABLA: ALUMNOS
-  (Optimizado: Ya no inserta campos repetidos de horarios ni nombres de actividad)
 ==============================================================================*/
 CREATE PROC sp_I_U_D_Alumnos
 	@Matricula Nvarchar(10),

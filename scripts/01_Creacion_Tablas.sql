@@ -1,9 +1,6 @@
 /*******************************************************************************
-   ACTIVILOG - MODELO NORMALIZADO EN TERCERA FORMA NORMAL (3NF) CON ENFOQUE QA
+   ACTIVILOG DATABASE
 *******************************************************************************/
-
-USE MASTER 
-GO
 
 IF EXISTS (SELECT name FROM sys.databases WHERE name = 'ACTIVILOG_V2')
 BEGIN
@@ -11,15 +8,12 @@ BEGIN
 END
 GO
 
-CREATE DATABASE ACTIVILOG_QA
+CREATE DATABASE ACTIVILOG_FV
 GO
 
-USE ACTIVILOG_QA
+USE ACTIVILOG_FV
 GO
 
--- =============================================================================
--- 1. CREACIÓN DE TABLAS (ESTRUCTURA BLINDADA)
--- =============================================================================
 
 Create Table Instructores (
     ClaveInstructor Nvarchar(10) Not Null Primary Key,
